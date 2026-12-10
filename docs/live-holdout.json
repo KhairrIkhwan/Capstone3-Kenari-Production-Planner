@@ -1,0 +1,55 @@
+{
+  "report": {
+    "cost": {
+      "expedite": 1164.0,
+      "holding": 624.8,
+      "late_penalty": 3050.0,
+      "obsolete": 0,
+      "overtime": 0.0,
+      "waste": 0.0
+    },
+    "day": 26,
+    "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 12,
+      "on_time": 49,
+      "on_time_pct": 90.7,
+      "open_orders": 0,
+      "orders_done": 54,
+      "orders_total": 54,
+      "shortage_events": 0,
+      "shortage_units": 0
+    },
+    "scenario": "holdout",
+    "total_cost": 4838.8
+  },
+  "approvals": 25,
+  "approval_to_new_plan_ms": [
+    212.5,
+    201.0,
+    203.9,
+    203.3,
+    202.6,
+    201.3,
+    207.5,
+    225.8,
+    215.6,
+    208.5,
+    199.1,
+    199.7,
+    200.3,
+    207.3,
+    206.0,
+    198.0,
+    201.5,
+    201.2,
+    198.7,
+    194.4,
+    191.9,
+    196.1,
+    192.7,
+    192.4,
+    192.3
+  ],
+  "ai": []
+}

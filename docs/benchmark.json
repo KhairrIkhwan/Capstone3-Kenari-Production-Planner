@@ -1,0 +1,213 @@
+{
+  "practice1": {
+    "baseline": {
+      "scenario": "practice1",
+      "day": 26,
+      "total_cost": 60669.2,
+      "cost": {
+        "late_penalty": 59050.0,
+        "overtime": 0.0,
+        "expedite": 0.0,
+        "holding": 1619.2,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 64,
+        "orders_done": 41,
+        "on_time": 21,
+        "late_days": 81,
+        "shortage_events": 18,
+        "shortage_units": 2711,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 32.8,
+        "open_orders": 23
+      },
+      "planning_ms_p50": 0,
+      "planning_ms_p95": 0,
+      "with_preflight_ms_p95": 0.66,
+      "preflight_adjustments": 0,
+      "projected_material_gap_days_total": 0,
+      "messages": {}
+    },
+    "planner": {
+      "scenario": "practice1",
+      "day": 26,
+      "total_cost": 50681.77,
+      "cost": {
+        "late_penalty": 27400.0,
+        "overtime": 999.0,
+        "expedite": 21258.0,
+        "holding": 1024.77,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 64,
+        "orders_done": 58,
+        "on_time": 37,
+        "late_days": 88,
+        "shortage_events": 0,
+        "shortage_units": 0,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 57.8,
+        "open_orders": 6
+      },
+      "planning_ms_p50": 40.03,
+      "planning_ms_p95": 52.48,
+      "with_preflight_ms_p95": 56.25,
+      "preflight_adjustments": 6,
+      "projected_material_gap_days_total": 253,
+      "messages": {
+        "bom_change": 2,
+        "breakdown": 2,
+        "order": 4,
+        "quality_hold": 1,
+        "recovery": 1,
+        "supplier_delay": 3,
+        "yield_drop": 1
+      }
+    }
+  },
+  "practice2": {
+    "baseline": {
+      "scenario": "practice2",
+      "day": 26,
+      "total_cost": 63309.82,
+      "cost": {
+        "late_penalty": 62250.0,
+        "overtime": 0.0,
+        "expedite": 0.0,
+        "holding": 1059.82,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 62,
+        "orders_done": 48,
+        "on_time": 38,
+        "late_days": 37,
+        "shortage_events": 2,
+        "shortage_units": 153,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 61.3,
+        "open_orders": 14
+      },
+      "planning_ms_p50": 0,
+      "planning_ms_p95": 0,
+      "with_preflight_ms_p95": 0.62,
+      "preflight_adjustments": 0,
+      "projected_material_gap_days_total": 0,
+      "messages": {}
+    },
+    "planner": {
+      "scenario": "practice2",
+      "day": 26,
+      "total_cost": 50015.9,
+      "cost": {
+        "late_penalty": 16750.0,
+        "overtime": 1077.0,
+        "expedite": 31378.0,
+        "holding": 810.9,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 62,
+        "orders_done": 58,
+        "on_time": 50,
+        "late_days": 29,
+        "shortage_events": 0,
+        "shortage_units": 0,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 80.6,
+        "open_orders": 4
+      },
+      "planning_ms_p50": 34.48,
+      "planning_ms_p95": 42.09,
+      "with_preflight_ms_p95": 47.86,
+      "preflight_adjustments": 7,
+      "projected_material_gap_days_total": 259,
+      "messages": {
+        "bom_change": 3,
+        "breakdown": 3,
+        "order": 5,
+        "quality_hold": 1,
+        "recovery": 1,
+        "supplier_delay": 4,
+        "yield_drop": 2
+      }
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "scenario": "holdout",
+      "day": 26,
+      "total_cost": 7137.12,
+      "cost": {
+        "late_penalty": 6400.0,
+        "overtime": 0.0,
+        "expedite": 0.0,
+        "holding": 737.12,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 54,
+        "orders_done": 48,
+        "on_time": 45,
+        "late_days": 8,
+        "shortage_events": 9,
+        "shortage_units": 2224,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 83.3,
+        "open_orders": 6
+      },
+      "planning_ms_p50": 0,
+      "planning_ms_p95": 0,
+      "with_preflight_ms_p95": 1.42,
+      "preflight_adjustments": 0,
+      "projected_material_gap_days_total": 0,
+      "messages": {}
+    },
+    "planner": {
+      "scenario": "holdout",
+      "day": 26,
+      "total_cost": 4838.8,
+      "cost": {
+        "late_penalty": 3050.0,
+        "overtime": 0.0,
+        "expedite": 1164.0,
+        "holding": 624.8,
+        "waste": 0.0,
+        "obsolete": 0
+      },
+      "kpi": {
+        "orders_total": 54,
+        "orders_done": 54,
+        "on_time": 49,
+        "late_days": 12,
+        "shortage_events": 0,
+        "shortage_units": 0,
+        "idle_minutes_lost": 0,
+        "on_time_pct": 90.7,
+        "open_orders": 0
+      },
+      "planning_ms_p50": 24.05,
+      "planning_ms_p95": 47.75,
+      "with_preflight_ms_p95": 49.49,
+      "preflight_adjustments": 0,
+      "projected_material_gap_days_total": 227,
+      "messages": {
+        "blocked": 1,
+        "bom_change": 1,
+        "breakdown": 2,
+        "order": 4,
+        "quality_hold": 1,
+        "supplier_delay": 1,
+        "unresolved": 1,
+        "yield_drop": 1
+      }
+    }
+  }
+}

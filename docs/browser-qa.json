@@ -1,0 +1,16 @@
+{
+  "event_to_visible_replan_ms": 410.9,
+  "browser_errors": [],
+  "csrf_and_role_enforced": true,
+  "stale_plan_rejected": true,
+  "ai_review_trace": {
+    "elapsed_ms": 2464,
+    "input_tokens": 550,
+    "model": "gpt-6-luna",
+    "output_tokens": 86,
+    "prompt": "kenari-inbox-1.0.0",
+    "status": "needs_review",
+    "tool_calls": 1
+  },
+  "confirmed_fact_replanned": true
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12242f">
+  <title>Kenari · Production Planning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="login" id="login" hidden>
+    <div class="login-frame">
+      <div class="login-brand"><span class="brand-mark">K</span><span>KENARI <small>ELECTRONICS</small></span></div>
+      <h1>Production Planning</h1>
+      <p>Sign in to review the factory’s production and material plans.</p>
+      <form id="login-form">
+        <label for="username">Username</label><input id="username" name="user" autocomplete="username" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button type="submit" class="button primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+  <div class="layout" id="layout" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">K</span><span>KENARI <small>ELECTRONICS</small></span></div>
+      <nav aria-label="Workspace">
+        <p class="nav-label">PLANNING</p>
+        <button type="button" data-tab="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button type="button" data-tab="production"><span class="nav-icon">▤</span> Production</button>
+        <button type="button" data-tab="materials"><span class="nav-icon">◇</span> Materials</button>
+        <button type="button" data-tab="machines"><span class="nav-icon">◴</span> Machines</button>
+        <button type="button" data-tab="inbox"><span class="nav-icon">◫</span> Inbox <span class="nav-counter" id="inbox-count" hidden></span></button>
+        <button type="button" data-tab="changes"><span class="nav-icon">↔</span> Plan changes</button>
+        <button type="button" data-tab="practice" id="practice-nav" hidden><span class="nav-icon">⚙</span> Practice controls</button>
+      </nav>
+      {% if has_release %}<a class="archive-link" href="{{ url_for('release') }}">↓ Download project</a>{% endif %}
+      <div class="sidebar-foot">
+        <span class="live-dot"></span><span>Factory simulator<small id="side-scenario">Connecting…</small></span>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Production workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="topbar-actions"><span class="connection" id="connection"><i></i> Connecting</span><button class="user-button" id="logout" type="button" title="Sign out"><b id="avatar">P</b><span id="role">Planner</span><span aria-hidden="true">›</span></button></div>
+      </header>
+      <div class="main-content">
+        <div class="banner" id="banner" hidden role="status"></div>
+        <div id="content" aria-live="off"><div class="loading">Building the first production plan…</div></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="approval-dialog">
+    <h2>Approve this plan?</h2>
+    <p id="approval-intro"></p>
+    <ul id="approval-list"></ul>
+    <div class="dialog-actions"><button type="button" class="button" data-action="close-approval">Cancel</button><button type="button" class="button primary" data-action="confirm-approval">Confirm approval</button></div>
+  </dialog>
+  <dialog id="material-dialog"><div class="dialog-heading"><h2 id="material-title">Material detail</h2><button type="button" class="button compact" data-action="close-material" aria-label="Close material detail">×</button></div><div id="material-detail"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

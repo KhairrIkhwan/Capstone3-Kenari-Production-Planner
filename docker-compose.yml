@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kenari
+      POSTGRES_USER: kenari
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kenari -d kenari"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - database:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  factory:
+    build: .
+    command: ["python", "app/server.py"]
+    environment:
+      SIM_TOKEN: ${SIM_TOKEN:?Set SIM_TOKEN in .env}
+      SCENARIO: /srv/scenarios/${SCENARIO_FILE:-practice1.json}
+      ALLOW_RESET: ${ALLOW_PRACTICE:-0}
+      MODE: ${MODE:-manual}
+      DAY_SECONDS: ${DAY_SECONDS:-1800}
+    restart: unless-stopped
+
+  planner:
+    build: .
+    command: ["gunicorn", "--bind=0.0.0.0:3000", "--workers=1", "--threads=8", "--timeout=35", "--no-control-socket", "planner.web:create_app()"]
+    depends_on:
+      db:
+        condition: service_healthy
+      factory:
+        condition: service_started
+    ports:
+      - "${PLANNER_BIND:-127.0.0.1}:${PLANNER_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=kenari user=kenari password=${POSTGRES_PASSWORD}"
+      SIM_URL: http://factory:8090
+      NO_PROXY: factory,db,localhost,127.0.0.1
+      no_proxy: factory,db,localhost,127.0.0.1
+      SIM_TOKEN: ${SIM_TOKEN:?Set SIM_TOKEN in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      ALLOW_PRACTICE: ${ALLOW_PRACTICE:-0}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      PLANNER_PASSWORD: ${PLANNER_PASSWORD:-}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD:-}
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:9.12
+    profiles: ["admin"]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-}
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+    restart: unless-stopped
+
+volumes:
+  database:
+  pgadmin:

@@ -1,0 +1,10 @@
+{
+  "parallel_authenticated_readers": 11,
+  "requests": 132,
+  "error_count": 0,
+  "dashboard_ms_p95": 92.9,
+  "dashboard_response_median_bytes": 218.0,
+  "api_event_replan_ms": 477.8,
+  "auto_plan_cleared_by_event": true,
+  "replacement_executed": true
+}
